@@ -371,7 +371,7 @@ Bemby 仅供个人自动化和学习目的使用。请负责任地使用，并�
 
 版权所有 (c) 2024-2026 Bemby contributors。保留所有权利。
 
-- Bemby 以 Docker 镜像的形式免费提供，可自由下载、部署与使用。
+- Bemby 以 Docker 镜像的形式提供，可自由下载与部署；使用需要作者签发的激活码，每个面板一个（凭实例 ID 获取）。
 - 源代码不公开。未经书面许可，不得复制、修改、重新分发或出售本软件及其镜像，也不得基于其制作衍生作品。
 - 2026 年 9 月 26 日之前发布的版本（v1.0.0 及更早）仍适用其发布时附带的许可证。
 
@@ -753,7 +753,7 @@ The authors accept no liability for account suspension, data loss, service disru
 
 Copyright (c) 2024-2026 Bemby contributors. All rights reserved.
 
-- Bemby is provided free of charge as a Docker image, which anyone may download, deploy and use.
+- Bemby is provided as a Docker image, which anyone may download and deploy. Using it needs an activation code issued by the author, one per panel (requested with the panel's instance ID).
 - The source code is not published. Without written permission, the software and its images may not be copied, modified, redistributed or sold, and no derivative works may be made from them.
 - Versions released before 26 September 2026 (v1.0.0 and earlier) remain under the licence they were released with.
 
