@@ -4,6 +4,38 @@ All notable changes to Bemby are documented here.
 
 ---
 
+## v1.6.0
+
+### 中文
+
+- **代理** -- 支持更多出口 IP，随机抽取更分散；日志显示每次运行使用的出口 IP。
+- **代理：更多节点类型** -- 支持 Hysteria2、AnyTLS（按需下载第二个核心）及 xhttp 的 mode / extra 参数；可读取 Clash 配置格式的订阅；经 CDN 的节点按实际出口判断。
+- **TG 账号** -- 显示验证码的发送方式（App、短信、邮件等）及重发时间，支持邮箱登录；批量设置代理（需确认风控提示）；登录对话框第一步可取消。
+- **消息** -- 支持机器人小组件；只有主小程序的机器人显示「打开应用」按钮；修复聊天较多时列表不全、较早的消息出现在最新消息下方的问题。
+- **小程序 HTTP 调用** -- 每个账户以独立的安卓手机身份打开小程序；脚本新增 ai()、readData()、leaseEmail()、emailCode()、turnstile() 等函数。
+- **任务动作** -- 新增「发出信号」动作与「网页等待信号」步骤，一个任务监视网站，其他任务随之行动；并行 HTTP 抢先动作支持共享任务池与计数器；入群验证可跟随多步私聊验证（编辑中的问答、文字提问、图片验证码键盘）。
+- **模板** -- 「成功于」筛选可同时选多个模板（须全部满足）；个别日期格式异常不再导致列表空白。
+- **媒体同步** -- 任意观看任务都可通过二维码或链接添加到 SenPlayer。
+- **AI 助手（MCP）** -- 可检查更新并升级面板，支持空闲时升级；可按令牌设置免审批；通知机器人的审批消息带「批准 / 拒绝」按钮。
+- **面板** -- 有新版本时自动切换，无需强制刷新。
+- **修复** -- 并行运行的浏览器不再共用同一个虚拟显示器；日志代理列正确记录浏览器步骤与自定义步骤的出口；原始 HTTP 请求正确发送 Host 与 Content-Length。
+
+### English
+
+- **Proxies** -- more exit IPs, and random draws spread more evenly; Logs show the exit IP each run used.
+- **Proxies: more node types** -- Hysteria2, AnyTLS (through a second core downloaded on demand) and xhttp mode / extra; subscriptions in Clash config format; CDN-fronted nodes judged by their real exit.
+- **TG accounts** -- shows how a login code was sent (app, SMS, email and more) and when it can be resent, with email login; bulk Set proxy (after accepting the risk notice); Cancel on the sign-in dialog's first step.
+- **Messenger** -- bot widgets; an Open App button for bots that have only a main Mini App; fixes for incomplete chat lists on large accounts and older history landing below the newest messages.
+- **Mini App via HTTP** -- each account opens Mini Apps as its own Android phone; scripts gain ai(), readData(), leaseEmail(), emailCode(), turnstile() and more.
+- **Job actions** -- a Raise signal action and a Wait for signal page step, so one job watches a site and others act on it; the parallel HTTP race gains a shared work pool and counters; join verification follows multi-step private checks (edited quizzes, worded questions, picture captcha keyboards).
+- **Templates** -- the "succeeded on" filter takes several templates, all required; one bad date no longer blanks the list.
+- **Media sync** -- add any watch job to SenPlayer by QR code or link.
+- **AI assistant (MCP)** -- can check for updates and upgrade the panel, including when idle; per-token always-approve; approval messages from the notification bot carry Approve / Reject buttons.
+- **Panel** -- moves onto a new build by itself, with no forced reload.
+- **Fixes** -- parallel browser runs no longer share one virtual display; the Logs proxy column records the exit for browser and custom steps; raw HTTP requests send Host and Content-Length.
+
+---
+
 ## v1.5.14
 
 ### 中文
