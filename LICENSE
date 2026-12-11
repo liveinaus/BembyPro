@@ -1,7 +1,7 @@
 Copyright (c) 2024-2026 Bemby contributors. All rights reserved.
 
-Bemby is provided free of charge as a Docker image, which anyone may download,
-deploy and use.
+Bemby is provided as a Docker image, which anyone may download and deploy.
+Using it needs an activation code issued by the author, one per panel.
 
 The source code is not published. Without written permission, the software and
 its images may not be copied, modified, redistributed or sold, and no derivative
