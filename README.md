@@ -68,6 +68,7 @@ Bemby 的主要功能如下；下方「功能特性」有逐项说明，各版�
 - 邮件验证码与验证链接、邮箱池、msOauth2api 邮箱登录、两步验证密钥与动态码（TOTP）、通行密钥（虚拟安全密钥，无需硬件）
 - AI 识别 hCaptcha 一类的选图验证码，可一次点击多个位置；回复键盘里的小程序按钮也能打开
 - 通过 VNC 实时查看或手动操作浏览器，管理浏览器配置文件；浏览器自检打分（BrowserScan、CreepJS、FingerprintJS、Cloudflare 验证页），可伪装系统、上传字体，时区跟随出口 IP
+- **网页**菜单：在面板中同时运行多个浏览器，可沿用任务的代理与配置文件，可从数据记录自动填写登录信息
 
 **变量与数据**
 - 随机占位符、设置变量、AI 撰写并输入、运行中途发送通知
@@ -78,24 +79,31 @@ Bemby 的主要功能如下；下方「功能特性」有逐项说明，各版�
 - 导入卡密（session）账户，导入前检查存活，之后批量接管所有权
 - 批量操作：重命名、修改资料、随机头像（头像图库）、用户名、隐私、登录邮箱、凭据、提取消息
 - 会话备份导出与导入（可加密）
+- 自动处理 Telegram 的账户确认，新设备登录等安全通知经通知机器人提醒
 
 **消息页（Messenger）**
-- 内置 Telegram 客户端：私聊、群组、频道与评论、频道私信、投票与测验、表情回应、文件、贴纸、小程序；Telegram 第 229 层，可显示机器人发来的富文本页面消息
+- 内置 Telegram 客户端：私聊、群组、频道与评论、频道私信、投票与测验、表情回应、文件、贴纸、小程序、机器人小组件；可从日志或账户以悬浮窗口打开；@提及跳转；可显示机器人发来的富文本页面消息
 
 **模板与任务**
 - 模板与模板商店：一键安装、更新、自动更新、切换回旧版本；模板可为任务提供选项
 - 从模板为多个账户批量创建任务；复制、归档、批量运行、单个任务覆盖代理
 - 一次性任务、每 X 天运行一次、任务图标与筛选、手动标记成功或失败
+- 模板版本历史，可随时恢复；后台任务可调整顺序、跳过与重新加入条目
 
 **调度与日志**
 - 在时间窗口内随机执行、自动错峰、同时运行上限可调、失败重试；升级后保持原定时间，当天错过的运行当天补上
 - 实时日志、仿 Telegram 气泡对话、观看摘要、AI 调试面板、日志大小统计与精简；按模板筛选日志，批量停止或重新运行所选日志的任务
 
 **代理**
-- HTTP / SOCKS 代理、随机代理池、健康检查与测试；节点订阅（VLESS / VMess / Trojan / Shadowsocks，Xray 内核）；全局代理（适合中国大陆使用）
+- HTTP / SOCKS 代理、随机代理池、健康检查与测试；节点订阅（VLESS / VMess / Trojan / Shadowsocks / Hysteria2 / AnyTLS 等）与 WireGuard VPN 来源；按文字、来源、状态与出口国家筛选；全局代理（适合中国大陆使用）
+
+**AI**
+- 可添加多个 AI 服务商与模型：每个模型可设令牌上限与配额，失败时按顺序换用下一个模型；验证码、按钮、图片与文字可各用不同的模型
+- **AI 智能体（MCP，Pro）** -- 用支持 MCP 的 AI 客户端连接面板，查看任务与日志、操作账户与消息、编写和测试模板；删除、重启等操作需在面板或通知机器人中批准
+- **助手（Pro）** -- 在面板中与自己的 AI 助手对话，任务也可把提示交给助手
 
 **系统**
-- 通知机器人（可发到群组话题）、云备份到 Cloudflare R2、版本更新检查、浅色 / 深色主题、移动端布局、系统日志与重启、忘记密码时的重置方式
+- 通知机器人（可发到群组话题）与通知页、云备份与定时异地备份到 Cloudflare R2、版本更新检查、浅色 / 深色主题、移动端布局、设置搜索、实例名称、系统日志与重启、忘记密码时的重置方式
 - 激活码分两个版本：**基础版**（签到与 Emby 观看）与 **Pro 版**（全部功能）
 
 <!-- dockerhub:end -->
@@ -138,7 +146,7 @@ Bemby 的主要功能如下；下方「功能特性」有逐项说明，各版�
 - **复制任务 / 复制模板** — 在任务列表或模板列表中一键复制为新任务/新模板
 - **从模板批量创建任务的账户筛选** — 弹窗内即时筛选，切换不需要重新请求：排除已关联此模板的账户（默认开启）、排除受限账户（受限 / 封禁 / 冻结，轻度限制不算）、仅包含 / 排除关键词（匹配 Bemby 名称或 TG 名称，逗号分隔），以及**仅包含已成功运行过以下模板的账户**——选一个别的模板，只列出至少有一个该模板任务成功过的账户（任务已停用或退役也算），注册模板跑完后签到任务就只建给真正注册成功的账户
 - **任务级代理覆盖** — 由模板创建的任务可单独选择代理：下拉默认为"跟随模板代理设置"（并显示模板当前使用的代理名称），选定其它代理后仅该任务改用自己的出口。代理仍只作用于浏览器侧（Cloudflare 验证 / 小程序），Telegram 连接始终跟随账户代理
-- **节点订阅代理（VLESS / VMess / Trojan / Shadowsocks）** — 设置 → 代理服务器 → 「节点订阅」中填入订阅地址，每个节点会在本机开一个 SOCKS5 端口，之后与普通代理完全一样：可用于 Telegram 账户连接、浏览器侧、任务代理，端口跨重启保持不变。VLESS over WebSocket（如部署在 Cloudflare Workers 上的 edgetunnel）由 Bemby 自带客户端承载，开箱即用；机场订阅常见的其余节点（尤其是 VLESS + REALITY，以及 VMess、Trojan、Shadowsocks）需要在同一面板中一键安装 Xray 内核（按需下载到数据目录，约 40MB，升级镜像后无需重装）。Workers 节点的出口是 Cloudflare 自己的 IP 段、同一个 Worker 上所有节点出口相同，因此默认不参与「随机」与 Cloudflare 自动轮换；机场节点各自有独立出口，默认与普通代理一样参与
+- **节点订阅代理（VLESS / VMess / Trojan / Shadowsocks）** — 设置 → 代理服务器 → 「节点订阅」中填入订阅地址，每个节点会在本机开一个 SOCKS5 端口，之后与普通代理完全一样：可用于 Telegram 账户连接、浏览器侧、任务代理，端口跨重启保持不变。VLESS over WebSocket（如部署在 Cloudflare Workers 上的 edgetunnel）由 Bemby 自带客户端承载，开箱即用；机场订阅常见的其余节点（尤其是 VLESS + REALITY，以及 VMess、Trojan、Shadowsocks）需要在同一面板中一键安装代理内核（按需下载到数据目录，升级镜像后无需重装）；默认内核支持全部节点类型（含 Hysteria2、AnyTLS 与 WireGuard），节点更新时不会中断现有连接。每个订阅可设置获取时使用的 User-Agent。Workers 节点的出口是 Cloudflare 自己的 IP 段、同一个 Worker 上所有节点出口相同，因此默认不参与「随机」与 Cloudflare 自动轮换；机场节点各自有独立出口，默认与普通代理一样参与
 - **全局代理（替代直连）** — 设置 → 代理服务器 → 「全局代理」中选定一个代理，所有没有单独设置代理的连接都改走它，而不是服务器自身的 IP：Telegram 账户连接、通知机器人、GitHub 更新检查、浏览器侧（Cloudflare 验证 / 小程序）以及代理订阅拉取等。任务、模板或账户上单独设置的代理仍然优先，因此它只是替代直连、而非覆盖已有设置。默认关闭即保持直连。适合身处网络受限地区（如中国大陆）的用户：只需配置一次，无需给每个账户和任务分别设置代理。注意 Telegram（MTProto）只能使用 socks5:// 或 socks4:// 代理，若全局代理是 HTTP 代理，未设置代理的账户仍将直连。
 - **任务筛选与搜索** — 任务列表支持按账号、机器人/网址筛选，并可按名称搜索；账号、任务、日志、模板列表均为服务端分页与筛选，支持大数据量浏览，账户与模板支持搜索框（模板为模糊匹配），日志支持按状态与模板筛选
 - **批量运行任务** — 勾选多个任务后点击"运行 (N)"，按顺序依次执行，支持自定义任务间延迟（默认 70 秒）
@@ -162,7 +170,7 @@ Bemby 的主要功能如下；下方「功能特性」有逐项说明，各版�
 - **按数据文件夹逐条循环** — 每条记录执行一轮，可跳过已处理的记录，重跑时从上次停下处继续
 - **导入卡密（session）账户** — 批量导入购买的 session 账户，导入前可检查是否存活，之后可批量接管所有权
 - **更多账户功能** — 头像图库（可预先上传，支持 zip）供批量设置随机头像、分享手机号、账户搜索与多种筛选、群组/频道/私聊数量、Telegram 头像与用户 ID 列、「轻度限制」识别、手动重新连接
-- **消息页的更多内容** — 频道私信、投票与测验（可投票并查看结果）、@提及没有用户名的群成员、群成员搜索、群服务消息、被回复消息的预览与跳转、按账户记住所选文件夹；使用 Telegram 第 229 层，机器人发来的富文本页面消息可正常显示
+- **消息页的更多内容** — 频道私信、投票与测验（可投票并查看结果）、@提及没有用户名的群成员、群成员搜索、群服务消息、被回复消息的预览与跳转、按账户记住所选文件夹、@提及跳转与清除、查看谁回应了表情；机器人发来的富文本页面消息可正常显示
 - **签到与入群更灵活** — 按文字匹配按钮、多个关键词、优先点击置顶消息中的按钮、按赔率或几率选择按钮、看到按钮后等待再点；入群验证可由 AI 选择按钮（可自定义提示），以测验投票形式出的题也能作答
 - **一次性任务与运行间隔** — 一次性任务；所有任务类型都支持「每 X 天运行一次」；任务图标；独占账号运行
 - **手动标记成功或失败** — 更正最近一次运行的结果，或记录一次手动完成，并据此重新安排下次运行
@@ -171,6 +179,15 @@ Bemby 的主要功能如下；下方「功能特性」有逐项说明，各版�
 - **调度更稳** — 升级后保持原定时间、卡死的运行会被回收、当天错过的运行当天补上、同模板任务在计划中隔开、可一键重新打乱计划
 - **Emby 观看的更多支持** — 需要播放会话的网关、忽略无效 SSL 证书、为观看任务单独设置代理
 - **云备份** — 把数据自动同步到 Cloudflare R2，平台没有持久化存储时重启后自动恢复，见[云备份指南](docs/cloud-backup.md#中文)
+- **异地备份** — 按设定间隔把加密的完整备份上传到 Cloudflare R2 等 S3 兼容存储桶，自动清理旧备份，可立即备份与下载；适合已有本地磁盘、想多留一份异地副本的部署
+- **网页（Pro）** — 在面板中同时运行多个浏览器，每个一个标签页；环境可选默认、沿用某个任务（使用其代理与配置文件）或自定义；可从数据记录填写登录信息、输入动态码与载入通行密钥；支持复制粘贴与自己的输入法；无操作 10 分钟自动关闭，最近关闭的浏览器可重新打开
+- **AI 模型** — 每个模型可设令牌上限、关闭思考、每日或每月令牌配额（用量接近时提醒），拖动排列备用顺序；验证码、按钮、图片与文字可各设默认模型，任务或模板也可指定自己的模型；每个模型显示每日用量图表，可一键测试文字、看图与图片验证码
+- **AI 智能体（MCP，Pro）** — 在 设置 → AI 智能体 中创建令牌（只读、操作、编写或管理），用支持 MCP 的 AI 客户端连接面板；AI 可查看任务、日志与运行详情，操作 Telegram 账户与消息，编写、测试并创建模板与任务，管理后台任务、数据与代理，也可操作「网页」中的浏览器。删除、同步代理、重启与升级等操作需在面板或通知机器人中批准；所有调用都有审计记录，可随时一键关闭
+- **助手（Pro）** — 在面板中与自己的 AI 助手对话，支持分支对话与每周用量；任务中的「询问助手」步骤可把提示交给助手并等待回答
+- **通知页（Pro）** — 所有通知都保存在可筛选的页面中，带未读标记；可在消息中打开相关账户、复制 @用户名、在消息中打开 t.me 链接与小程序
+- **模板版本历史** — 每次保存、商店更新与恢复都会保留版本，可随时恢复；可在多个模板上一次暂停或恢复关联任务
+- **后台任务面板** — 拖动调整等待中的条目顺序，跳过、移除或重新加入条目，间隔可填范围；可查看每个条目的日志与任务设置；已关闭的任务保存在历史中
+- **账户确认与安全通知** — 自动确认「这还是你的号码吗」，「记住两步验证密码」可逐个或批量回答；Telegram 发来的新设备登录等安全通知会经通知机器人提醒
 - **系统** — 版本更新检查、在设置中查看系统日志、重启系统、Telegram 连接列表与连接数上限、忘记密码时的重置方式
 - **激活码** — 每个面板凭实例 ID 换取专属激活码：基础版包含签到与 Emby 观看任务，Pro 版包含全部功能
 - **Web 管理门户** — Vue 3 单页应用，用于管理账号、任务、设置和查看日志
@@ -246,7 +263,7 @@ Railway 支持直接从 Docker Hub 镜像部署，无需 Fork 或连接 GitHub�
 从 v1.4.3 起，Bemby 需要激活码。首次登录后面板会显示激活页面和本机的**实例 ID**（之后也可在 **设置 → 激活** 中查看）；把实例 ID 发给我们，换取这台面板专属的激活码，粘贴后点击 **激活**。激活码只对签发时的那个实例有效。
 
 - **基础版**：签到与 Emby 观看任务。
-- **Pro 版**：全部功能，包括自定义任务、自动注册、模板与模板商店、消息、数据、浏览器与批量账户管理。
+- **Pro 版**：全部功能，包括自定义任务、自动注册、模板与模板商店、消息、数据、浏览器、网页、通知页、AI 智能体与助手、批量账户管理。
 
 从旧版本升级时，原有账号、任务与日志全部保留，激活后照常运行。
 
@@ -448,6 +465,7 @@ Bemby's main features are below; the Features section further down covers each i
 - Email verification codes and links, mailbox pools, msOauth2api mailbox sign-in, two-factor secrets and their codes (TOTP), and passkeys on a virtual security key with no hardware
 - The AI solves hCaptcha-style picture grids and can click several positions at once; Mini App buttons on the reply keyboard open too
 - Watch or drive the browser live over VNC and manage its profiles; score it on BrowserScan, CreepJS, FingerprintJS and real Cloudflare pages, give it another OS, your own fonts, and the exit IP's timezone
+- A **Browser** page that runs several browsers in the panel at once, on a job's proxy and profile if you like, and fills sign-in details from a Data record
 
 **Variables and data**
 - Random placeholders, variables, AI-written input, and notifications sent mid-run
@@ -458,24 +476,31 @@ Bemby's main features are below; the Features section further down covers each i
 - Import session (card) accounts, check they are alive first, then take ownership of them in bulk
 - Bulk rename, profile, random avatars (from an avatar pool), usernames, privacy, login email, credentials and message extraction
 - Session backup export and import (password-protected if you like)
+- Telegram's account checks answered for you, and security notices such as new-device logins sent through the notification bot
 
 **Messenger**
-- A built-in Telegram client: private chats, groups, channels and comments, channel DMs, polls and quizzes, reactions, files, stickers and Mini Apps; Telegram layer 229, so a bot's rich page messages render
+- A built-in Telegram client: private chats, groups, channels and comments, channel DMs, polls and quizzes, reactions, files, stickers, Mini Apps and bot widgets; opens in a floating window from logs and accounts; jump through @mentions; a bot's rich page messages render
 
 **Templates and jobs**
 - Templates and the template store: install, update, auto-update or roll back in a click; templates can offer options to their jobs
 - Create jobs from templates for many accounts at once; copy, archive, run in bulk, and override the proxy per job
 - One-time jobs, run every X days, job icons and filters, and marking a run successful or failed by hand
+- Template version history with restore; background tasks whose items can be reordered, skipped and re-added
 
 **Scheduling and logs**
 - Random times inside each job's window, automatic spacing, an adjustable simultaneous-run cap and retries; planned times survive an upgrade and runs missed today are caught up today
 - Live logs, Telegram-style chat bubbles, watch summaries, an AI debugging console, and log sizes with compaction; filter the logs by template, and stop or restart the selected runs' jobs in bulk
 
 **Proxies**
-- HTTP / SOCKS proxies, random proxy pools, health checks and testing; node subscriptions (VLESS / VMess / Trojan / Shadowsocks, with the Xray core); a global proxy for censored networks such as mainland China
+- HTTP / SOCKS proxies, random proxy pools, health checks and testing; node subscriptions (VLESS / VMess / Trojan / Shadowsocks / Hysteria2 / AnyTLS and more) and WireGuard VPN sources; filter by text, source, status and exit country; a global proxy for censored networks such as mainland China
+
+**AI**
+- Several AI suppliers and models: token budgets and quotas per model, falling back to the next model in order; captcha, button, picture and text tasks can each use their own model
+- **AI agents (MCP, Pro)** -- connect any MCP-capable AI client to the panel to watch jobs and logs, act on accounts and messages, and write and test templates; deletes, restarts and the like wait for your approval in the panel or the notification bot
+- **Agent (Pro)** -- chat with your own AI assistant from the panel, and let a job hand a prompt to it
 
 **System**
-- A notification bot (group topics included), cloud backup to Cloudflare R2, update check, light / dark theme, mobile layout, system log and reboot, and a way back in from a forgotten password
+- A notification bot (group topics included) and a Notifications page, cloud backup and scheduled off-site backup to Cloudflare R2, update check, light / dark theme, mobile layout, settings search, instance names, system log and reboot, and a way back in from a forgotten password
 - Activation codes in two editions: **Basic** (check-in and Emby Watch) and **Pro** (everything)
 
 <!-- dockerhub:end -->
@@ -518,7 +543,7 @@ Bemby's main features are below; the Features section further down covers each i
 - **Duplicate job / template** — copy any existing job or template into a new one with one click from its list
 - **Account filters when creating jobs from a template** — filtered in the dialog, so a toggle costs no round trip: exclude accounts already linked to this template (on by default), exclude restricted accounts (limited / blocked / frozen, low limited stays), include / exclude keywords (matching the Bemby or Telegram name, comma-separated), and **only accounts with a successful run of** another template — pick one, and only accounts with at least one job from it that succeeded are listed (a job since switched off or retired counts), so once a signup template has run, check-in jobs go only to the accounts it actually got through
 - **Per-job proxy override** — a job created from a template can pick a proxy of its own: the dropdown defaults to *Follow template proxy setting* (naming the proxy the template uses), and picking another exit applies to that one job. The proxy still covers the browser side only (Cloudflare checks / Mini Apps); the Telegram connection always follows the account's proxy
-- **Node subscription proxies (VLESS / VMess / Trojan / Shadowsocks)** — point Settings → Proxies → *Node subscription* at a subscription URL and each node gets a loopback SOCKS5 port that behaves like any other proxy: usable for Telegram account connections, the browser side, and per-job overrides, on the same port across restarts. VLESS over WebSocket, such as an edgetunnel deployment on Cloudflare Workers, is carried by Bemby itself and needs nothing installed; everything a commercial seller serves — VLESS behind REALITY above all, plus VMess, Trojan and Shadowsocks — needs the Xray core, which the same panel fetches into the data dir on demand (about 40MB, kept across an upgrade). A Worker's exits are Cloudflare's own addresses and every node on one Worker shares them, so those stay out of unnamed random draws and the Cloudflare fall-through; a seller's nodes each have an exit of their own and take part like any other proxy
+- **Node subscription proxies (VLESS / VMess / Trojan / Shadowsocks)** — point Settings → Proxies → *Node subscription* at a subscription URL and each node gets a loopback SOCKS5 port that behaves like any other proxy: usable for Telegram account connections, the browser side, and per-job overrides, on the same port across restarts. VLESS over WebSocket, such as an edgetunnel deployment on Cloudflare Workers, is carried by Bemby itself and needs nothing installed; everything a commercial seller serves — VLESS behind REALITY above all, plus VMess, Trojan and Shadowsocks — needs a proxy core, which the same panel fetches into the data dir on demand (kept across an upgrade); the default core carries every node type, Hysteria2, AnyTLS and WireGuard included, and node updates do not cut existing connections. Each subscription can set the User-Agent it is fetched with. A Worker's exits are Cloudflare's own addresses and every node on one Worker shares them, so those stay out of unnamed random draws and the Cloudflare fall-through; a seller's nodes each have an exit of their own and take part like any other proxy
 - **Global proxy (stands in for a direct connection)** — pick one exit under Settings → Proxies → *Global proxy* and every connection with no proxy of its own leaves by it instead of the server's own address: Telegram account connections, the notification bot, the GitHub update check, the browser side (Cloudflare checks / Mini Apps), and provider list fetches. A proxy set on a job, a template or an account still wins, so this replaces the direct connection rather than overriding anything already configured. Off by default, which is direct as before. Intended for running Bemby from a censored network: configure it once instead of setting a proxy on every account and job. Telegram (MTProto) speaks SOCKS only, so an HTTP exit here leaves accounts with no proxy of their own connecting direct.
 - **Job filters and search** — filter the jobs list by account or by bot / URL, and search by name; Accounts, Jobs, Logs, and Templates all use server-side pagination and filtering to handle large datasets, with search boxes on Accounts and Templates (fuzzy-matched on Templates) and status and template filters on Logs
 - **Bulk run jobs** — select multiple jobs and run them sequentially with a configurable delay between each (default 70 s)
@@ -542,7 +567,7 @@ Bemby's main features are below; the Features section further down covers each i
 - **Loop over a data folder** — one round per record, skipping records already done, so a rerun carries on where the last stopped
 - **Session (card) accounts** — bulk-import bought session accounts, check they are alive first, then take ownership of them in bulk
 - **More for accounts** — an avatar pool (stock it ahead, zip upload included) for random bulk avatars, share phone number, account search and filters, group / channel / private chat counts, a Telegram avatar and user ID column, low-limited spam status, manual reconnect
-- **More in Messenger** — channel DMs, polls and quizzes (vote and see the results), @-mentions of members with no username, member search in groups, group service messages, reply previews with jump-to, and each account's folder remembered; Telegram layer 229, so a bot's rich page messages render
+- **More in Messenger** — channel DMs, polls and quizzes (vote and see the results), @-mentions of members with no username, member search in groups, group service messages, reply previews with jump-to, each account's folder remembered, jumping through and clearing @mentions, and who reacted; a bot's rich page messages render
 - **More flexible check-in and joining** — match buttons by text, several keywords, a button from the pinned message first, buttons by odds or chance, a wait after the button appears; the AI picks group verification buttons (with a custom hint), and a check posed as a quiz poll is answered too
 - **One-time jobs and run intervals** — one-time jobs, run-every-X-days for every job type, job icons, and runs that hold their account exclusively
 - **Mark a job successful or failed by hand** — correct the latest run's verdict or record the work as done by hand, and the next run is planned from that
@@ -551,6 +576,15 @@ Bemby's main features are below; the Features section further down covers each i
 - **A sturdier scheduler** — planned times survive an upgrade, hung runs are reclaimed, runs missed today are caught up today, jobs from one template are spaced apart, and the plan can be reshuffled in a click
 - **More for Emby Watch** — play-session gateways, ignoring an invalid SSL certificate, and a proxy of its own for the watch job
 - **Cloud backup** — sync the data to Cloudflare R2 automatically and restore it on restart on platforms without persistent storage; see the [cloud backup guide](docs/cloud-backup.md#english)
+- **Off-site backup** — upload the encrypted full backup to an S3-compatible bucket such as Cloudflare R2 on a schedule, prune old copies, back up now or download a copy; for installs that have a local disk and want an extra copy kept elsewhere
+- **Browser (Pro)** — several browsers in the panel at once, one per tab; each runs on the default setup, a job's proxy and profile, or one you pick; fill sign-in details from a Data record, type authenticator codes and load passkeys; copy, paste and your own input method work; closes after 10 minutes idle, and recently closed browsers reopen
+- **AI models** — each model gets a token budget, a thinking-off switch and an optional daily or monthly token quota (warned as it runs out), and a place in the fallback order you set by dragging; captcha, button, picture and text tasks can each have a default model, and a job or template can pick its own; a daily usage chart per model, and a test for text, images and a picture captcha
+- **AI agents (MCP, Pro)** — create a token under Settings → AI agents (read, act, write or admin) and connect any MCP-capable AI client; the AI can read jobs, logs and run details, act on Telegram accounts and messages, write, test and create templates and jobs, manage background tasks, Data and proxies, and drive the Browser page's browsers. Deletes, proxy syncs, restarts and upgrades wait for your approval in the panel or the notification bot; every call is audited, and one switch turns it all off
+- **Agent (Pro)** — chat with your own AI assistant from the panel, with side chats and weekly usage; a job's Ask agent step hands it a prompt and can wait for the answer
+- **Notifications page (Pro)** — every notification kept in a filterable page with an unread badge; open the account it names in the Messenger, copy @usernames, and open t.me links and Mini Apps in the Messenger
+- **Template version history** — every save, store update and restore keeps a version you can restore; pause or resume linked jobs on many templates at once
+- **Background task panel** — drag waiting items into a new order, skip, remove or re-add items, and use a range for the gap; open each item's log and job settings; dismissed tasks are kept in a history
+- **Account checks and security notices** — "still your number?" is confirmed automatically, "remember your 2FA password?" is answered per account or in bulk, and security notices from Telegram such as new-device logins are sent through the notification bot
 - **System** — update check, system log in Settings, system reboot, Telegram connections panel with a connection cap, and a way back in from a forgotten password
 - **Activation codes** — each panel trades its instance ID for a code of its own: Basic covers check-in and Emby Watch jobs, Pro covers everything
 - **Web admin portal** — Vue 3 SPA for managing accounts, jobs, settings, and viewing logs
@@ -626,7 +660,7 @@ Click the button and follow these steps:
 From v1.4.3 on, Bemby needs an activation code. After the first sign-in the panel shows an activation page with its **instance ID** (also under **Settings → Activation** later); send us that ID to get a code made for this panel, paste it in and click **Activate**. A code works only on the instance it was made for.
 
 - **Basic**: check-in and Emby watch jobs.
-- **Pro**: everything, including custom jobs, auto-registration, templates and the template store, the Messenger, Data, the browser and bulk account management.
+- **Pro**: everything, including custom jobs, auto-registration, templates and the template store, the Messenger, Data, the browser, the Browser page, Notifications, AI agents and the Agent, and bulk account management.
 
 Upgrading from an earlier version keeps every account, job and log; they carry on once the panel is activated.
 
