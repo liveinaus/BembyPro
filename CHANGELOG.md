@@ -4,6 +4,20 @@ All notable changes to Bemby are documented here.
 
 ---
 
+## v1.7.0-patch-1
+
+### 中文
+
+- **安全与稳定** -- 提升面板连接的稳定性与安全性，并更新了存在已知安全问题的依赖。建议所有用户尽快升级。
+- **随机占位符** -- `{alpha}`、`{word}`、`{num}`、`{uuid}` 等随机占位符改用更安全的随机数，适合用来生成密码。
+
+### English
+
+- **Security and stability** -- the panel's connections are more stable and secure, and a dependency with known security issues is updated. Upgrading soon is recommended for everyone.
+- **Random placeholders** -- `{alpha}`, `{word}`, `{num}`, `{uuid}` and the other random placeholders now draw from a stronger source, so they are better suited to passwords.
+
+---
+
 ## v1.7.0
 
 ### 中文
@@ -138,7 +152,7 @@ All notable changes to Bemby are documented here.
 
 **Notifications (new menu)**
 
-- Every notification, sent or not, is kept in a filterable page with an unread badge. Accounts and chats it names get icons; open the account in the Messenger, copy @usernames, edit a link before opening it, and open t.me links and Mini Apps in the Messenger. Unsent job successes are no longer listed by default (a setting keeps them), and the page can be switched off.
+- Every notification, sent or not, is kept in a filterable page with an unread badge. Accounts and chats it names get icons; open the account in the Messenger, copy usernames, edit a link before opening it, and open t.me links and Mini Apps in the Messenger. Unsent job successes are no longer listed by default (a setting keeps them), and the page can be switched off.
 
 **Accounts**
 
@@ -384,7 +398,7 @@ Recurring bulk tasks start and stop a bulk run at set times every day, and can p
 - **Placeholders in Mini App and reply-check contacts** -- the contact of open Mini App and reply checks can use variables from earlier steps; open Mini App can skip buttons older than a set age.
 - **Verify buttons follow their callback link** -- when joining a group, the link a verify button's callback answers with is followed instead of the press being taken as verified.
 - **Single-picture challenges in the AI web captcha** -- click one or several points, or drag a piece.
-- **Clickable @handles in messages** -- bare @handles in the messenger are shown as links.
+- **Clickable `@handles` in messages** -- bare `@handles` in the messenger are shown as links.
 
 **Improvements**
 
@@ -1306,8 +1320,8 @@ Browser self-test (pick the exit, score it on BrowserScan, CreepJS, FingerprintJ
 
 - **消息页无法下载文件** -- 文件链接中的访问凭据 15 分钟后过期、后端重启后也会失效，页面打开较久后点击文件只会下载到错误；另外超过 25MB 的文件一律无法下载。现在点击时才生成新的凭据，文件改为边从 Telegram 读取边传给浏览器，大小不再受限，并以原文件名保存。
 - **浏览器自检误报** -- 「No WebGL2」是检测方法本身的错误（在已有 WebGL1 的画布上请求 WebGL2 永远失败），字体列表也无论是否安装都会列出；两者均已改正。
-- **被封禁的账户在垃圾检测中显示为「受限」** -- @SpamBot 对因违反服务条款被封禁的账户回复「Your account was blocked for violations of the Telegram Terms of Service」，并附四个按钮（Understood / I won't do it again / My account was hacked / This is a mistake）。检测按按钮数量判断时，四个按钮一律当作「受限」，还没读到回复里的"blocked"。现在这组按钮直接判为「已封禁」；其他语言的同类按钮，只要回复文字写明封禁或冻结，也以文字为准。已误标为受限的账户重新检测一次即可更正。
-- **冻结账户的消息搜索不再显示「未找到」** -- 账户被冻结后，Telegram 拒绝它的一切查找，消息页搜索却只显示空结果，看起来像是机器人或群组不存在。现在会提示该账户已被冻结，在 Telegram 解除限制前无法搜索或打开新聊天（详情见 @SpamBot）；已在聊天列表中的匹配项照常显示。
+- **被封禁的账户在垃圾检测中显示为「受限」** -- `@SpamBot` 对因违反服务条款被封禁的账户回复「Your account was blocked for violations of the Telegram Terms of Service」，并附四个按钮（Understood / I won't do it again / My account was hacked / This is a mistake）。检测按按钮数量判断时，四个按钮一律当作「受限」，还没读到回复里的"blocked"。现在这组按钮直接判为「已封禁」；其他语言的同类按钮，只要回复文字写明封禁或冻结，也以文字为准。已误标为受限的账户重新检测一次即可更正。
+- **冻结账户的消息搜索不再显示「未找到」** -- 账户被冻结后，Telegram 拒绝它的一切查找，消息页搜索却只显示空结果，看起来像是机器人或群组不存在。现在会提示该账户已被冻结，在 Telegram 解除限制前无法搜索或打开新聊天（详情见 `@SpamBot`）；已在聊天列表中的匹配项照常显示。
 
 ### English
 
@@ -1325,8 +1339,8 @@ Browser self-test (pick the exit, score it on BrowserScan, CreepJS, FingerprintJ
 
 - **Messenger file downloads failed** -- a file link carried an access ticket that expired after 15 minutes or with a backend restart, so a file clicked in a chat that had been open a while downloaded an error instead; and any file over 25MB could not be downloaded at all. The ticket is now issued at the click, and files are streamed from Telegram as they arrive, with no size cap and under their own name.
 - **Browser test false alarms** -- "No WebGL2" came from the check itself (a canvas already holding WebGL1 never hands out WebGL2), and the font list named fonts whether or not they were installed; both are fixed.
-- **Blocked accounts showed as limited in the spam check** -- @SpamBot answers an account blocked for Terms of Service violations with "Your account was blocked for violations of the Telegram Terms of Service" and four buttons (Understood / I won't do it again / My account was hacked / This is a mistake). The check read any four-button keyboard as limited before it looked at the text, so the word "blocked" never counted. That keyboard now reads as blocked, and in other languages a reply whose text states a block or a freeze outranks the button count. An account already marked limited is corrected by checking it again.
-- **Messenger search on a frozen account no longer says nothing was found** -- Telegram refuses every lookup from a frozen account, and the Messenger's search showed that as an empty result, as if the bot or group did not exist. It now says the account is frozen and cannot search or open new chats until Telegram lifts the restriction (see @SpamBot); matches already in the chat list still show.
+- **Blocked accounts showed as limited in the spam check** -- `@SpamBot` answers an account blocked for Terms of Service violations with "Your account was blocked for violations of the Telegram Terms of Service" and four buttons (Understood / I won't do it again / My account was hacked / This is a mistake). The check read any four-button keyboard as limited before it looked at the text, so the word "blocked" never counted. That keyboard now reads as blocked, and in other languages a reply whose text states a block or a freeze outranks the button count. An account already marked limited is corrected by checking it again.
+- **Messenger search on a frozen account no longer says nothing was found** -- Telegram refuses every lookup from a frozen account, and the Messenger's search showed that as an empty result, as if the bot or group did not exist. It now says the account is frozen and cannot search or open new chats until Telegram lifts the restriction (see `@SpamBot`); matches already in the chat list still show.
 
 ---
 
@@ -1448,7 +1462,7 @@ The first Pro release (the `:pro` image), carrying everything built since the op
 - **小程序中的 Cloudflare Turnstile** -- 小程序内同样可以通过 Turnstile 验证。
 - **导入卡密（session）账户** -- 批量导入购买的 session 账户（可经转换服务转换，导入前可检查是否存活），并固定其设备指纹；之后可「批量接管所有权」：修改 2FA 密码（可每个账户随机生成）并清理其他设备。
 - **批量设置隐私与批量提取消息** -- 一次把所选账户的隐私设置全部收紧到最严；从某个聊天中按关键词与正则批量提取内容，按自定义格式输出，可复制、下载或写入数据仓库。
-- **批量修改资料的更多选项** -- 可同时设置随机头像与用户名（@handle）。
+- **批量修改资料的更多选项** -- 可同时设置随机头像与用户名（`@handle`）。
 - **账户页** -- 账户搜索与筛选、手机号校验、分享手机号给机器人、表单内容在本浏览器中记住以便下次使用、处理「设备重复」错误。
 - **消息页** -- 频道私信（Channel DM）、投票与测验（投票后显示结果）、@提及没有用户名的群成员、群成员搜索、群服务消息、被回复消息的预览与点击跳转、升级到第 225 层。
 - **入群验证** -- AI 选择入群验证按钮（可附提示，适合"9 - 1 = ?"这类题目）、以测验投票形式出的入群题同样能作答、加群流程更稳。
@@ -1521,7 +1535,7 @@ The first Pro release (the `:pro` image), carrying everything built since the op
 - **Cloudflare Turnstile inside Mini Apps**.
 - **Session (card) accounts** -- bulk-import bought session accounts (through a converter service, with an optional liveness check first), pinning their device fingerprint; **Take Ownership** then rotates the 2FA password (random per account if wanted) and clears other devices, in bulk.
 - **Bulk Set Privacy and Bulk Extract Messages** -- shut every privacy setting on the selected accounts as far as it goes; pull text out of one chat across accounts by keyword and regex, in a line format of your choosing, to copy, download or write into the data store.
-- **More from bulk profile updates** -- a random avatar and a username (@handle) can be set at the same time.
+- **More from bulk profile updates** -- a random avatar and a username (`@handle`) can be set at the same time.
 - **Accounts page** -- account search and filters, phone number validation, sharing the phone number with a bot, form values remembered in this browser for next time, and handling of the duplicated-device error.
 - **Messenger** -- channel DMs, polls and quizzes (results shown once voted), @-mentions of group members with no username, member search, group service messages, reply previews that jump to the original, and layer 225.
 - **Group join verification** -- the AI picks the verification button (with an optional hint, for a "9 - 1 = ?" style question), a check posed as a quiz poll is answered too, and the join flow is sturdier.
