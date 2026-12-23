@@ -4,6 +4,192 @@ All notable changes to Bemby are documented here.
 
 ---
 
+## v1.7.0
+
+### 中文
+
+**网页（新菜单，Pro）**
+
+- **多个浏览器** -- 新增「网页」菜单，在面板中同时运行多个浏览器（默认最多 3 个，可在页面中修改），每个浏览器以标签页显示，窗口自动适应面板大小。
+- **环境** -- 可选「默认」（直连、默认配置文件）、「沿用任务」（使用该任务的代理与配置文件，登录状态留给任务，浏览器关闭前任务会暂停等待；任务正在运行时可直接查看它的浏览器）或「自定义」（自选代理、配置文件与浏览器）。「沿用任务」的任务列表可搜索，边滚动边加载。
+- **从数据登录** -- 每个浏览器可选一条数据记录，把其中的字段填入当前输入框，自动输入身份验证器的当前验证码，并可载入保存的通行密钥。
+- **输入与复制** -- Ctrl+V 粘贴、Ctrl+C 复制直接可用，中文与表情不再乱码；「输入法」开关（默认开启，记住上次选择）可用自己的输入法打中文，候选框显示在最后点击的位置；也保留剪贴板框。
+- **自动关闭与恢复** -- 10 分钟无操作自动关闭，关闭前一分钟提示，可选择保持打开（最长 144 小时）；离开页面后浏览器继续运行，右下角可一键返回；最近 20 个关闭的浏览器可按原设置与标签页重新打开，不再产生重复记录。
+- **标签名** -- 标签名跟随当前网站，双击可重命名。
+
+**助手（新菜单）**
+
+- **助手聊天** -- 在面板中与自己的助手对话，支持分支对话，并显示每周用量。开启了双重验证的账号也能登录（选择验证方式，再输入身份验证器的验证码或恢复码）。
+- **「询问助手」步骤** -- 任务可把提示发给助手，可等待回答并存为变量。
+
+**AI 智能体（MCP）**
+
+- **更多工具** -- AI 可操作「网页」中的浏览器（点击、填写、下拉选择、悬停、切换标签页与嵌入框架、截图、运行内置验证）；读取与发送通知、等待新事件；停止运行、跳过下次运行、批量开关与删除任务、暂停模板的全部任务；查看计划、代理状态与运行详情，搜索运行日志；Telegram 话题、置顶、机器人信息、成员检查、提及、投票、表情回应、发送图片与删除自己的消息；检查会话、出口 IP、垃圾账户状态，刷新账户信息、查看登录设备、批量刷新属性与回答账户确认；整理后台任务的条目；读写数据记录与提取聊天消息；管理定时批量任务；列出与安装商店模板；管理 AI 供应商与模型；测试代理。
+- **需审批的操作** -- 同步代理来源、重启面板、删除等仍需在面板或通知机器人中批准；有任务运行时重启与升级会先提示。
+- **使用指南** -- 新增 get_guide，AI 首次连接即可了解 Bemby 的概念、常见操作步骤和安全规则。
+- **AI 创建标记** -- AI 创建的任务与模板在面板中带「AI」标记。
+
+**AI 模型**
+
+- **按模型设置** -- 每个模型可设置令牌上限、关闭思考、每日或每月令牌配额（80% 与 100% 时提醒，可调整提醒比例），拖动排列备用顺序。
+- **按用途与任务选择模型** -- 验证码、按钮、图片与文字可各设默认模型，任务或模板也可指定自己的模型；模板的模型在商店更新后保留。
+- **用量与测试** -- 每个模型显示每日令牌图表；「测试」会检查文字、看图与九宫格图片验证码。
+- **更稳定** -- 所有 AI 调用在失败时都会改用下一个模型；服务商暂时繁忙时会自动重试。
+
+**消息**
+
+- **悬浮窗口** -- 从日志或账户打开消息时显示为可拖动、可缩放的悬浮窗口，可最小化，也可在设置中改回整页。
+- **外观** -- 聊天样式与背景与官方 Telegram 一致。
+- **@提及** -- 聊天显示 @ 标记，一键跳到未读的提及，也可全部清除。
+- **表情回应** -- 显示谁回应了，带头像。
+- **邀请链接** -- 需要审批的链接会显示「申请加入」并正确提示已发送申请；链接无效时说明原因；已加入的聊天直接打开。
+- **小程序** -- 小程序打开的 t.me 链接留在消息中打开；只在机器人尚未获准时才询问是否允许发送消息。
+
+**通知（新菜单）**
+
+- 所有通知（无论是否发出）都保存在可筛选的页面中，带未读标记；通知中提到的账户与聊天带图标，可在消息中打开账户、复制 @用户名、编辑后再打开链接，t.me 链接与小程序直接在消息中打开。默认不再列出未发送的任务成功通知（可在设置中保留），整个页面也可关闭。
+
+**账户**
+
+- **账户确认** -- 「确认号码」会自动确认；「记住两步验证密码」显示为标记，可逐个或批量回答。Telegram 发来的新设备登录等安全通知会通过通知机器人提醒。
+- **运行记录** -- 每个账户可查看自己的运行记录；日志中的账户可点击跳到该账户。
+- **手机视图** -- 账户名下显示垃圾检查结果、额外信息、标签与备注。
+- **操作菜单** -- 电脑上较少用的操作（停用、移动、运行记录、创建任务、删除）收进「⋯」菜单。
+- 点击 Telegram ID 即可复制。
+
+**模板与任务**
+
+- **版本历史** -- 每次保存、商店更新与恢复都会保留版本，可随时恢复。
+- **批量暂停** -- 可在多个模板上一次暂停或恢复关联任务，各任务保留自己的开关；启用、停用、暂停全部前会先确认。
+- **群组监测** -- 一个监测可同时看多个群组与频道；发送者筛选可填多个，并放行频道帖子与匿名管理员；新增「发出事件」步骤。
+- **入群验证** -- 入群申请待审批时，可自动打开群组机器人私聊中的验证按钮。
+
+**后台任务**
+
+- 可拖动或通过菜单调整等待中的条目顺序，跳过或移除条目，重新加入已完成或失败的条目（已结束的任务会再次运行）；间隔可填范围（如 300-500）；可查看每个条目的运行日志与任务设置；已关闭的任务保存在历史中，可恢复。右下角任务按钮可拖到任意位置并记住。
+
+**代理**
+
+- **新代理核心** -- 默认使用新的代理核心，支持所有节点类型；节点更新时不会中断现有连接。
+- **订阅** -- 每个订阅可设置获取时使用的 User-Agent；跳过证书检查的节点可再次使用。
+- **清理** -- 删除代理来源时一并删除其导入的代理；可一键清除失效订阅的代理与早先遗留的代理；失效节点会自动移出。
+- **筛选** -- 代理列表可按文字、来源、状态与出口国家筛选。
+- **VPN 来源** -- WireGuard 代理来源可用一个密钥覆盖所有地点；登录型来源的登录更稳定。
+
+**设置与界面**
+
+- **设置搜索** -- 顶部搜索框按文字筛选各部分并逐个跳到匹配处；「通用设置 → 菜单项」可隐藏网页、助手和通知菜单；侧边栏的「有新版本」直接打开版本与更新部分。
+- **实例名称** -- 「外观」中可为每个实例命名，显示在窗口标题、侧边栏、登录页与安装的应用中，方便同时打开多个面板时区分。
+- **界面细节** -- 操作列固定在右侧，按钮字体统一，标记与日期不再换行，手机上页头按钮只显示图标。
+- **中文** -- 消息界面与其他遗漏的英文已翻译；日期随面板语言显示。
+- **帮助** -- 全面重写：按菜单顺序分节，可搜索，新增网页、助手与 AI 智能体、播放等说明，内容与当前界面一致。
+
+**数据与备份**
+
+- **异地备份** -- 设置中新增「异地备份 (R2)」：按设定间隔把加密的完整备份自动上传到 Cloudflare R2 等 S3 兼容存储桶，自动清理旧备份，可立即备份和下载；测试时列出目录内容，出错时显示存储桶的原始错误。
+- **导入** -- 数据导入上限提高到 200 MB（可在设置中修改）；导出与导入保留任务和模板的创建者。
+
+**其他**
+
+- **Telegram** -- 支持更新的 Telegram 功能。
+- **Emby 观看** -- 改进 Emby 观看。
+- **性能** -- 大型实例运行更快，不再卡顿。
+- **安全** -- 修复若干安全问题；通知机器人的审批按钮只接受本人操作。
+- **运行环境** -- 更新运行环境与依赖。
+
+### English
+
+**Browser (new menu, Pro)**
+
+- **Several browsers** -- a new Browser page runs several browsers in the panel at once (3 by default, changeable on the page), each in a tab, its window fitted to the panel.
+- **Environments** -- Default (direct connection, default profile), From a job (the job's proxy and profile, so logins carry over; the job waits until the browser closes, and a job that is running can be watched instead) or Custom (pick the proxy, profile and browser). The From a job list is searchable and loads as you scroll.
+- **Sign in from Data** -- pick a Data record per browser: its fields are typed into the focused field, an authenticator secret types its current code, and a saved passkey can be loaded.
+- **Typing and copying** -- Ctrl+V and Ctrl+C work directly, with Chinese and emoji intact; an IME toggle (on by default, remembered) lets you type with your own input method, its candidates shown where you last clicked; the clipboard box stays as a fallback.
+- **Auto-close and reopening** -- closes after 10 minutes without input, with a one-minute warning, unless kept open (up to 144 hours); browsers keep running when you leave the page, with a corner shortcut back; the last 20 closed browsers reopen with their setup and tabs, without duplicate entries.
+- **Tab names** -- tabs follow the site you are on; double-click to rename one.
+
+**Agent (new menu)**
+
+- **Assistant chat** -- talk to your own assistant from the panel, with side chats and weekly usage. Accounts with two-factor authentication on can sign in (pick the method, then enter the authenticator or recovery code).
+- **Ask agent step** -- a job can hand a prompt to the assistant, optionally waiting for the answer and keeping it as a variable.
+
+**AI agents (MCP)**
+
+- **Many more tools** -- an AI can drive the Browser page's browsers (click, fill, choose from drop-downs, hover, switch tabs and frames, take screenshots, run the built-in verification solvers); read and send notifications and wait for new events; stop runs, skip next runs, switch or delete many jobs, pause a template's jobs; read the schedule, proxy status and run details, and search run logs; Telegram threads, pins, bot info, membership, mentions, polls, reactions, sending pictures and deleting its own messages; check sessions, exit IPs and spam status, refresh account details, list signed-in devices, refresh attributes and answer account checks in bulk; rearrange a background task's items; read and write Data records and extract chat messages; manage recurring bulk tasks; list and install store templates; manage AI suppliers and models; test proxies.
+- **Approvals** -- syncing proxy sources, restarting the panel and deletes still wait for approval in the panel or the notification bot; a restart or upgrade checks first whether work is running.
+- **Guide** -- a new get_guide tool teaches an AI connecting for the first time how Bemby works, the usual steps for common requests, and the safety rules.
+- **Made by AI** -- jobs and templates an AI creates carry an AI badge in the panel.
+
+**AI models**
+
+- **Per-model settings** -- each model gets its own token budget, a thinking-off switch and an optional daily or monthly token quota (warned at 80% and 100%, warning share adjustable); drag models to set the fallback order.
+- **Models per task and job** -- captcha, button, picture and text tasks can each have a default model, and a job or template can pick its own; a template's model survives store updates.
+- **Usage and testing** -- a tokens-by-day chart per model; Test checks text, image reading and a 3x3 picture captcha.
+- **More reliable** -- every AI call moves on to the next model when one fails, and a briefly busy provider is retried automatically.
+
+**Messenger**
+
+- **Floating window** -- opening the Messenger from logs or accounts shows it in a window you can drag, resize and minimise, or as a page if set in Settings.
+- **Look** -- chat style and background match the official Telegram apps.
+- **@mentions** -- chats show an @ badge; jump to the oldest unseen mention, or clear them all.
+- **Reactions** -- see who reacted, with avatars.
+- **Invite links** -- links that need approval offer Request to Join and report the request as sent; a failing link says why; a chat the account is already in just opens.
+- **Mini Apps** -- t.me links a Mini App opens stay in the Messenger; the write-access question is only asked when the bot is not already allowed.
+
+**Notifications (new menu)**
+
+- Every notification, sent or not, is kept in a filterable page with an unread badge. Accounts and chats it names get icons; open the account in the Messenger, copy @usernames, edit a link before opening it, and open t.me links and Mini Apps in the Messenger. Unsent job successes are no longer listed by default (a setting keeps them), and the page can be switched off.
+
+**Accounts**
+
+- **Account checks** -- "still your number?" is confirmed automatically; "remember your 2FA password?" shows as a badge, answered per account or in bulk. Security notices from Telegram, such as logins from other devices, are sent through the notification bot.
+- **Run history** -- each account has a run history button, and the account on a log row links to it.
+- **Phone view** -- spam result, extra info, tags and notes show under the account name.
+- **Row menu** -- on desktop the rarer row actions (disable, move, run history, create jobs, delete) sit in a ⋯ menu.
+- Click a Telegram ID to copy it.
+
+**Templates and jobs**
+
+- **Version history** -- every save, store update and restore keeps a version you can restore.
+- **Pause many** -- pause or resume linked jobs on many templates at once, each job keeping its own switch; enable all, disable all and pause now ask first.
+- **Group watches** -- one watch can follow several groups and channels; the sender filter takes a list and lets channel posts and anonymous admins through; a new emit event step.
+- **Join verification** -- when a join request goes pending, a group bot's verify button in its DM can be opened automatically.
+
+**Background tasks**
+
+- Reorder waiting items by dragging or from a menu, skip or remove them, and re-add finished or failed ones (an ended task runs again); the gap can be a range (such as 300-500); open each item's run log and job settings; dismissed tasks are kept in a history you can restore from. The corner task pill can be dragged anywhere and remembers where.
+
+**Proxies**
+
+- **New proxy core** -- a new default proxy core supports every node type; node updates no longer cut existing connections.
+- **Subscriptions** -- each subscription can set the User-Agent it is fetched with; nodes that skip certificate checks work again.
+- **Clean-up** -- deleting a proxy source removes the proxies it imported; a dead subscription's proxies and leftovers from earlier deletes can be cleared in one go; dead nodes are dropped automatically.
+- **Filters** -- filter the proxy list by text, source, status and exit country.
+- **VPN sources** -- a WireGuard source can use one key for every location; login-based sources stay signed in more reliably.
+
+**Settings and UI**
+
+- **Settings search** -- a search box at the top filters the sections and steps through matches; General → Menu items can hide the Browser, Agent and Notifications menus; the sidebar's Update available opens Version and updates.
+- **Instance name** -- name each instance under Appearance; it titles the window, sidebar, sign-in page and installed app, so panels open side by side can be told apart.
+- **Polish** -- row actions stay pinned on the right, controls share one font, badges and dates stay on one line, and page header buttons are icon-only on phones.
+- **Chinese** -- the Messenger and other leftover English text are translated; dates follow the panel language.
+- **Help** -- rewritten: one section per menu page, searchable, with new sections on the Browser, Agent and AI agents, and the Player, all matching the current screens.
+
+**Data and backup**
+
+- **Off-site backup** -- a new Settings section, Off-site backup (R2), uploads the encrypted full backup to an S3-compatible bucket such as Cloudflare R2 on a schedule, prunes old copies, and can back up now or download a copy; the test lists the folder, and errors show the bucket's own message.
+- **Import** -- Data imports up to 200 MB (limit set in Settings); export and import keep who made each job and template.
+
+**Other**
+
+- **Telegram** -- support for newer Telegram features.
+- **Emby watch** -- improved Emby watch.
+- **Performance** -- large installs run faster and no longer stall.
+- **Security** -- several security fixes; approval buttons in the notification bot answer only their own user.
+- **Runtime** -- updated runtime and dependencies.
+
+---
+
 ## v1.6.0
 
 ### 中文
