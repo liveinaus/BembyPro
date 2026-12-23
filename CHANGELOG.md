@@ -4,6 +4,18 @@ All notable changes to Bemby are documented here.
 
 ---
 
+## v1.7.0-patch-2
+
+### 中文
+
+- 更新了激活码与模板商店的发布流程。
+
+### English
+
+- Updated the activation code and template store publishing procedures.
+
+---
+
 ## v1.7.0-patch-1
 
 ### 中文
